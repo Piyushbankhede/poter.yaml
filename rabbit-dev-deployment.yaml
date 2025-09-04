@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: rabbit-dev
+  name: rabbit-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: rabbit-dev
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: rabbit-dev
+    spec:
+      containers:
+        - env:
+            - name: RABBITMQ_DEFAULT_PASS
+              value: <set your pass>
+            - name: RABBITMQ_DEFAULT_USER
+              value: root
+          image: rabbitmq:3-management
+          name: rabbitmq-collabrix
+          ports:
+            - containerPort: 5672
+              protocol: TCP
+            - containerPort: 15672
+              protocol: TCP
+      restartPolicy: Always

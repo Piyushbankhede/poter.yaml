@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: backend
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: backend
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: backend
+    spec:
+      containers:
+        - env:
+            - name: SOFFICE_PATH
+              value: /usr/bin/soffice
+          envFrom:
+            - configMapRef:
+                name: backend--env
+          image: collabrix-backend:latest
+          name: collabrix-backend
+          ports:
+            - containerPort: 4000
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /app/uploads
+              name: backend-claim0
+            - mountPath: /app/License
+              name: backend-claim1
+            - mountPath: /app/bbLicenseUtils
+              name: backend-claim2
+            - mountPath: /app/templates
+              name: backend-claim3
+            - mountPath: /app/quotations
+              name: backend-claim4
+      restartPolicy: Always
+      volumes:
+        - name: backend-claim0
+          persistentVolumeClaim:
+            claimName: backend-claim0
+        - name: backend-claim1
+          persistentVolumeClaim:
+            claimName: backend-claim1
+        - name: backend-claim2
+          persistentVolumeClaim:
+            claimName: backend-claim2
+        - name: backend-claim3
+          persistentVolumeClaim:
+            claimName: backend-claim3
+        - name: backend-claim4
+          persistentVolumeClaim:
+            claimName: backend-claim4

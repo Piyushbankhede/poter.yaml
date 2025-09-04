@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  RABBITMQ_QUEUE: collabrix-main_queue
+  RABBITMQ_URI: amqp://username:password@IP:Port
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: mail-backend-mail-env
+  name: backend-mail-env

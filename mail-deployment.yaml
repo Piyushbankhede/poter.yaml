@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: mail
+  name: mail
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: mail
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: mail
+    spec:
+      containers:
+        - envFrom:
+            - configMapRef:
+                name: backend-mail-env
+          image: collabrix-mail-service:latest
+          name: collabrix-mail-service
+      restartPolicy: Always

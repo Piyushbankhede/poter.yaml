@@ -1,0 +1,49 @@
+apiVersion: v1
+data:
+  ALLOWED_METHODS: GET,PUT,POST,DELETE,PATCH,OPTIONS
+  ALLOWED_ORIGINS: <Your Domain URLs  List(Comma separated)>
+  AUDIT_ENABLED: "true"
+  AUDIT_METHODS: POST,PATCH,DELETE
+  BCRYPT_SALT: "10"
+  CURRENCY_EXCHANGE_RATE_API: https://api.exchangerate-api.com/v4/latest
+  CURRENCY_RATE_REFRESH_AT: 0 3 * * *
+  DATABASE_URL: mongodb://user:password@IP:port/DB_Name?authSource=admin
+  ELASTIC_SEARCH_INDEX: collabrix-prod
+  ELASTIC_SEARCH_URL: http://IP:Port
+  ENABLE_ELASTIC_SEARCH: "false"
+  FRONTEND_URL: <Frontend URL>
+  GOOGLE_ANALYTICS_KEY: <Add Your Key>
+  GOOGLE_API_KEY: <Add Your Key>
+  IS_LOGGER: "true"
+  IS_THROTTLING_ENABLED: "true"
+  JWT_EXPIRES_IN: 1440m
+  JWT_REFRESH_EXPIRES_IN: "1445"
+  JWT_SECRET: qweasdzxcvb345345nfghrtyuiohjkbnm12345fghj
+  LICENSE_DEFAULT_KEY: L9M7-6ECT-N77D-3EKC
+  LICENSE_HOST_URL: https://api.valydate4u.com
+  LICENSE_OPERATOR_KEY: bGEqh019g2WJ2o4
+  LICENSE_PRODUCT_CODE: COLLABRIX
+  LICENSE_REQUEST_URL: https://app.valydate4u.com/reNewlicense?opkey=bGEqh019g2WJ2o4
+  LOGO_FILE_SIZE: "1"
+  MAIL_AUTH_MAIL: <auth_mailid>
+  MAIL_AUTH_PASS: <password>
+  MAIL_HOST: <mail_host>
+  MAIL_PORT: <mail_port>
+  MAIL_SENDER_NAME: Collabrix
+  MAIL_SSL_ENABLED: "true"
+  PORT: "4000"
+  RABBITMQ_QUEUE: collabrix-main_queue
+  RABBITMQ_URI: amqp://username:password@IP:Port
+  RECAPTCHA_SECRET: <ReCAPTCHA Secret>
+  RECAPTCHA_SITE_KEY: <ReCAPTCHA Key>
+  SERVER_BASE_URL: <Domain Name>
+  SYS_EMAIL: <Admin Email for login>
+  SYS_PASSWORD: <Admin password for login>
+  UPLOAD_FILE_SIZE: "10"
+  VAPID_PRIVATE_KEY: <VAPID Key>
+  VAPID_PUBLIC_KEY: <VAPID Key>
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: backend-backend--env
+  name: backend--env
